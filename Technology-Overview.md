@@ -18,7 +18,7 @@ The client is a [single page application](https://en.wikipedia.org/wiki/Single-p
 
 The SPA is the most complex component of the three layers and makes use of a variety of technologies:
 
-- A [Nx](https://nx.dev/) workspace wraps the client code and provides Nx is a build system with built-in tooling like code generators.
+- A [Nx](https://nx.dev/) workspace wraps the client code. Nx is a build system with built-in tooling like code generators.
 - The main application is implemented with [Angular 2+](https://angular.io/)
 - [Angular Material](https://material.angular.io/) is used as UI component library
 - The state of the application is (mostly) managed by [NgRx](https://ngrx.io/)
