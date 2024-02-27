@@ -14,15 +14,15 @@ A script auto-creates a SDK for the client.
 
 ## Client
 
-The single page application (SPA) is implemented with [Angular](https://angular.io/).
+The client is a [single page application](https://en.wikipedia.org/wiki/Single-page_application) (SPA).
 
-The client is the most complex component of the three layers and uses a variety of tools and libraries:
+The SPA is the most complex component of the three layers and makes use of a variety of technologies:
 
 - A [Nx](https://nx.dev/) workspace wraps the client code and provides Nx is a build system with built-in tooling like code generators.
-- The main application is implemented with [Angular](https://angular.io/)
+- The main application is implemented with [Angular 2+](https://angular.io/)
 - [Angular Material](https://material.angular.io/) is used as UI component library
 - The state of the application is (mostly) managed by [NgRx](https://ngrx.io/)
-- [RxJs](https://rxjs.dev/) is used to consume the state.
+- [RxJs](https://rxjs.dev/) is used to reactively query the state.
 - Loopback 4 SDK is used to call the Rest API
 
 
