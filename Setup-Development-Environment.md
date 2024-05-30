@@ -64,7 +64,6 @@ Hint: For IntellJ users, there is an [IntellJ IDEA Keybindings](https://marketpl
 The dev-stack provides a docker compose configuration to start all you need to launch and develop the toolbox.
 (This is very helpful to deal with the complex setup with Kafka. If Kafka is dropped, the dev-stack can be simplified or dropped.)
 
-
 Get the code:
 
 ```bash
@@ -93,7 +92,7 @@ Get the code:
 git clone https://github.com/geovistory/toolbox.git
 ```
 
-### Start server in development mode
+### Start server
 
 Open the server folder in VSCode:
 
@@ -131,7 +130,7 @@ Choose `GV_DB_REVIEW_COPY` as it should point to the database `toolbox_db` creat
 The server starts.
 
 
-### Start client in development mode
+### Serve client
 
 Open the client folder in VSCode:
 
@@ -172,7 +171,7 @@ Set API_URL to port `3000` in order to connect to the server running in debug mo
 
 Set ASSETS_URL to `4200` to connect to the angular server when running in development mode:
 
-Start client
+Start client in development mode
 
 ```bash
 # deprecated:
