@@ -4,9 +4,6 @@
 - you can set breakpoints on client and server
 - you understand how a request from client is going to server and db and back
 
-
-
-
 # Installation
 
 > Windows users: You might consider to use [WSL](https://learn.microsoft.com/en-us/windows/wsl) maybe together with the [VSCode extension](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode)
@@ -30,10 +27,10 @@ Install the node versions needed by toolbox server and client.
 Find the required node versions for toolbox [server](https://github.com/geovistory/toolbox/blob/main/server/package.json) and [client](https://github.com/geovistory/toolbox/blob/main/client/package.json) in `{"engines": {"node": ... }}`.
 
 
-Then install the two required versions, at time of writing 12.8.1 for server and 14 for client:
+Then install the two required versions, at time of writing 12.8.1 for server and 18 for client:
 ```bash
 nvm install 12.8.1
-nvm install 14
+nvm install 18
 ```
 
 This installs node and npm. The npm version is bound to node version, as documented [here](https://nodejs.org/en/about/previous-releases).
@@ -43,8 +40,6 @@ This installs node and npm. The npm version is bound to node version, as documen
 For running the postgres database, needed to develop and test the toolbox, we recommend using docker.
 
 [Install docker](https://docs.docker.com/engine/install/) on your machine.
-
-
 
 ## Install Visual Studio Code
 
@@ -92,6 +87,13 @@ Get the code:
 git clone https://github.com/geovistory/toolbox.git
 ```
 
+
+Until branch `restore-functionality` is merged: 
+```bash
+git checkout restore-functionality
+```
+> TODO: Remove the above lines after branch is merged
+
 ### Start server
 
 Open the server folder in VSCode:
@@ -118,8 +120,35 @@ cp .env.example .env
 ```
 This contains all important environment variables, as e.g. the database connection string.
 
+
+Modify CLIENT_URL and SERVER_URL to match the ports as exposed by default in development mode:
+```
+CLIENT_URL=http://localhost:4200
+SERVER_URL=http://localhost:3000
+```
+
+Check that GV_DB_REVIEW_COPY is correctly pointing to the postgres instance launched by dev-stack
+```
+GV_DB_REVIEW_COPY="postgres://postgres:local_pw@localhost:1110/toolbox_db"
+```
+
+Set the email configurations so that you can later register your account:
+```
+# address used to send emails from
+GEOV_EMAIL_ADDRESS=
+
+# host name of smtp server
+GEOV_EMAIL_HOST=
+
+# port of smtp server
+GEOV_EMAIL_PORT=
+
+# passwort of smtp account
+GEOV_EMAIL_PASSWORD=
+```
+
 Start the server by hitting `F5` or by clicking on "Launch Webserver":
- 
+
 ![image](https://github.com/geovistory/toolbox/assets/10991869/1d330584-319c-49d2-b50b-bdd3d784611e)
 
 This starts a process defined in `.vscode/launch.json` that compiles typescript and starts the start script.
@@ -127,7 +156,7 @@ This starts a process defined in `.vscode/launch.json` that compiles typescript 
 In the terminal you will be asked, to choose the environment variable to read the database-connection string from.
 Choose `GV_DB_REVIEW_COPY` as it should point to the database `toolbox_db` created by dev-stack (on port 1110) in your `.env` file.
 
-The server starts.
+The server starts and listens on port `3000`.
 
 
 ### Serve client
@@ -157,7 +186,6 @@ cp .env.example .env
 
 This contains all important environment variables.
 
-
 ```
 # URL of toolbox server api
 API_URL=http://localhost:3000
@@ -174,14 +202,43 @@ Set ASSETS_URL to `4200` to connect to the angular server when running in develo
 Start client in development mode
 
 ```bash
-# deprecated:
-npm run serve 
-
-# or:
 nx serve app-toolbox
 ``` 
  
 This starts a process that watches the `client/src` files, compiles typescript and serves the application, be default on port `4200`.
+
+# Inspect Toolbox
+
+## Register
+
+Open [http://localhost:4200](http://localhost:4200).
+
+Register with a new account. When registered login and view your projects.
+
+## Add your user to existing projects
+
+In order to start with a filled project, add your account to the existing project:
+
+```sql
+INSERT INTO account_project_rel (account_id, fk_project, role)
+SELECT id, proj.pk_entity, 'owner'
+FROM projects.project proj,
+     account acc
+WHERE acc.email = 'email-used-for-registration'
+```
+
+In order to access the backoffice, make your account a admin:
+
+TODO
+
+## Set breakpoint on server
+
+In the VSCode window running the server, set a breakpoint on line 48 in:
+```
+src/controllers/account-data/account-data.controller.ts
+```
+
+
 
 
 
