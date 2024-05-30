@@ -7,7 +7,7 @@
 
 
 
-# Installations
+# Installation
 
 > Windows users: You might consider to use [WSL](https://learn.microsoft.com/en-us/windows/wsl) maybe together with the [VSCode extension](https://learn.microsoft.com/en-us/windows/wsl/tutorials/wsl-vscode)
 
