@@ -93,7 +93,7 @@ Get the code:
 git clone https://github.com/geovistory/toolbox.git
 ```
 
-### Server setup
+### Start server in development mode
 
 Open the server folder in VSCode:
 
@@ -129,3 +129,60 @@ In the terminal you will be asked, to choose the environment variable to read th
 Choose `GV_DB_REVIEW_COPY` as it should point to the database `toolbox_db` created by dev-stack (on port 1110) in your `.env` file.
 
 The server starts.
+
+
+### Start client in development mode
+
+Open the client folder in VSCode:
+
+```bash 
+code toolbox/client
+```
+
+
+Install node modules using the terminal of VSCode (in toolbox/client) 
+
+```bash
+nvm use 14 # pick the version from client/package.json
+
+npm install # or just npm i
+```
+
+This will add a `node_modules` folder with all dependencies.
+
+Create the .env by copying .env.example:
+
+```bash
+cp .env.example .env
+```
+
+This contains all important environment variables.
+
+
+```
+# URL of toolbox server api
+API_URL=http://localhost:3000
+
+# URL of server hosting angular assets
+ASSETS_URL=http://localhost:4200
+```
+
+Set API_URL to port `3000` in order to connect to the server running in debug mode (started above). 
+(Port `1130` is the default port of toolbox server in dev-stack.)
+
+Set ASSETS_URL to `4200` to connect to the angular server when running in development mode:
+
+Start client
+
+```bash
+# deprecated:
+npm run serve 
+
+# or:
+nx serve app-toolbox
+``` 
+ 
+This starts a process that watches the `client/src` files, compiles typescript and serves the application, be default on port `4200`.
+
+
+
