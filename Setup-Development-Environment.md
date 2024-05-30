@@ -88,7 +88,7 @@ git clone https://github.com/geovistory/toolbox.git
 ```
 
 
-Until branch `restore-functionality` is merged: 
+From the root folder of toolbox, checkout `restore-functionality` (until it is merged): 
 ```bash
 git checkout restore-functionality
 ```
@@ -96,14 +96,14 @@ git checkout restore-functionality
 
 ### Start server
 
-Open the server folder in VSCode:
+
+From root of the repo, call this to open the server folder in VSCode:
 
 ```bash 
-code toolbox/server
+code server
 ```
 
-
-Install node modules using the terminal of VSCode (in toolbox/server) 
+In the toolbox/server folder, install node modules (e.g. using the terminal of VSCode):
 
 ```bash
 nvm use 12.8.1 # pick the version from server/package.json
