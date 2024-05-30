@@ -215,28 +215,30 @@ Open [http://localhost:4200](http://localhost:4200).
 
 Register with a new account. When registered login and view your projects.
 
-## Add your user to existing projects
-
-In order to start with a filled project, add your account to the existing project:
-
-```sql
-INSERT INTO account_project_rel (account_id, fk_project, role)
-SELECT id, proj.pk_entity, 'owner'
-FROM projects.project proj,
-     account acc
-WHERE acc.email = 'email-used-for-registration'
-```
-
-In order to access the backoffice, make your account a admin:
-
-TODO
-
 ## Set breakpoint on server
 
 In the VSCode window running the server, set a breakpoint on line 48 in:
 ```
 src/controllers/account-data/account-data.controller.ts
 ```
+
+Reload [http://localhost:4200/projects](http://localhost:4200/projects) and see the breakpoint has been hit.
+
+## Add your user to existing projects
+
+In order to see existing projects in the project list, add your account to the existing projects:
+
+```sql
+INSERT INTO account_project_rel (account_id, fk_project, role)
+SELECT acc.id, proj.pk_entity, 'owner'
+FROM projects.project proj,
+     account acc
+WHERE acc.email = 'email-used-for-registration'
+```
+
+
+## Add admin role to your account
+
 
 
 
