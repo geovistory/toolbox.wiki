@@ -171,7 +171,7 @@ code toolbox/client
 Install node modules using the terminal of VSCode (in toolbox/client) 
 
 ```bash
-nvm use 14 # pick the version from client/package.json
+nvm use 18 # pick the version from client/package.json
 
 npm install # or just npm i
 ```
