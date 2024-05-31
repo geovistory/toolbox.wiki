@@ -202,7 +202,7 @@ Set ASSETS_URL to `4200` to connect to the angular server when running in develo
 Start client in development mode
 
 ```bash
-nx serve app-toolbox
+npx nx serve app-toolbox
 ``` 
  
 This starts a process that watches the `client/src` files, compiles typescript and serves the application, be default on port `4200`.
