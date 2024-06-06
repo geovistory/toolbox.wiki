@@ -247,6 +247,6 @@ FROM account acc
 WHERE acc.email = 'email-used-for-registration';
 ```
 
-
+Now you should be able to access `/admin` in the toolbox UI.
 
 
