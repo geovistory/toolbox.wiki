@@ -238,8 +238,14 @@ WHERE acc.email = 'email-used-for-registration'
 
 
 ## Add admin role to your account
+In order to access the admin interface of the toolbox, you need to map your account to the admin role (id 1):
 
-
+```sql
+INSERT INTO rolemapping (principaltype, principalid, roleid)
+SELECT 'USER', acc.id, 1
+FROM account acc
+WHERE acc.email = 'email-used-for-registration';
+```
 
 
 
