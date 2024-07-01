@@ -1,7 +1,7 @@
 # Dataflow
 1. Action when entity labels change
-> a piece of the store is updated with new data
-> the code responsible for this is called a reducer 
-> eg:
-> > reducer warEntityPreviewReducers use action war.entity_preview::LOAD_SUCCEEDED
-> > reducer function mergeItemsInState create a new "state" and returns it
+* a piece of the store is updated with new data
+* the code responsible for this is called a reducer 
+eg:
+reducer warEntityPreviewReducers use action war.entity_preview::LOAD_SUCCEEDED
+reducer function mergeItemsInState create a new "state" and returns it
