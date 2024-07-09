@@ -9,6 +9,7 @@ Field pages are a core element of the Geovistory toolbox. They are used to load 
 ## Field pages in UI
 
 The following image depicts a entity card in the Geovistory UI. The card is composed by a header with the entity label and edit buttons. What you see below, are fields many field pages, put together.
+
 <img width="1007" alt="jakarta" src="https://github.com/geovistory/toolbox/assets/10991869/74235f49-d5f0-43bd-b623-526c52ec01a2">
 
 
@@ -27,15 +28,10 @@ There are nested fields. Let's focus at the first row. To the left, there is a s
 The first field, "has arrival place", of the first row is another field page, defined as:
 
 - source entity: 158062 (a Ship Voyage)
-  
 - property: 1336 ("has arrival place)
-  
 - direction: outgoing (because the source entity is the domain / subject)
-  
 - limit: 1 (implicit)
-  
 - offset: 0 (implicit)
-  
 
 Field pages are not always nested:
 
@@ -47,3 +43,18 @@ On entity card of a ship voyage, the "has arrival place" field page just display
 To sum up: An entire entiy card is composed by many field pages that are potentially nested.
 
 
+## Rest API
+
+The API to load field pages is accessible at `/subfield-page/load-subfield-page`.
+
+You find the technical documentation here:
+
+https://toolbox.geovistory.org/api/explorer/#/SubfieldPageController/SubfieldPageController.loadSubfieldPages
+
+When you extract the
+
+- The source entity is identified by the id given by Geovistory Toolbox.
+- The property is identified by the id given by OntoME.
+- The direction is defined as a is-outgoing-boolean. If true, the source entity is the subject of the statements, else the object.
+- The scope is an additional filter on the statements, defining whether to use statements in a certain project, not in a certain project, in the community graph or everywhere (see below)
+  
