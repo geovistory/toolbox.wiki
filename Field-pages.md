@@ -49,12 +49,43 @@ The API to load field pages is accessible at `/subfield-page/load-subfield-page`
 
 You find the technical documentation here:
 
-https://toolbox.geovistory.org/api/explorer/#/SubfieldPageController/SubfieldPageController.loadSubfieldPages
+[[LoopBack API Explorer](https://toolbox.geovistory.org/api/explorer/#/SubfieldPageController/SubfieldPageController.loadSubfieldPages)](https://toolbox.geovistory.org/api/explorer/#/SubfieldPageController/SubfieldPageController.loadSubfieldPages)
 
-When you extract the
+### Request
 
-- The source entity is identified by the id given by Geovistory Toolbox.
-- The property is identified by the id given by OntoME.
-- The direction is defined as a is-outgoing-boolean. If true, the source entity is the subject of the statements, else the object.
-- The scope is an additional filter on the statements, defining whether to use statements in a certain project, not in a certain project, in the community graph or everywhere (see below)
+The request body is of type GvFieldPageReq:
+<img width="1045" alt="Bildschirm­foto 2024-07-09 um 15 10 29" src="https://github.com/geovistory/toolbox/assets/10991869/0c7ed676-a0f7-45c1-8e27-351ebfd3e96a">
+
+
+The request object has three main members.
+
+`req.pkProject` is used to check permissions of the requester to access the requested field pages
+
+`req.page` identifies the page
+
+- `req.page.source` The source entity is identified by the id given by Geovistory Toolbox. An `information.statement` can have subjects/objects in different tables. Therefore we use an object to identify the source:
   
+  - `fkInfo` references an entity in schema `information` (actually exclusively in table `information.resource`)
+    
+  - `fkData` references an entity in schema `data`
+    
+  - `fkTablesRow` references a record in `tables.row`
+    
+  - `fkTablesCell` references a record in `tables.cell`
+    
+- `req.page.property` The property id given by OntoME. (`fkPropertyOfProperty` is never used)
+  
+- `req.page.isOutgoing` defines the direction of the statements in the field. If true, the source entity is the subject of the statements, else the object.
+  
+- `req.page.scope` is an additional filter on the statements. The object may only have one of the following keys filled:
+  
+  - `inProject` only statements of this project id are included from the field page
+    
+  - `notInProject` statements of this project id are excluded from the field page
+    
+  - `inRepo` statements present in the community graph are taken
+    
+  - `noConstraint` take all statements
+    
+
+`req.targets` is an object where the key references the class id of the target entity. Since the ontology allows one property to have different range/domain classes, using sub-classes, the classes of the target entities of the different statements may differ, even within one field. For each target class, you can define, what the backend should query for it.
