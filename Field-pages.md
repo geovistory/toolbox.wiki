@@ -161,4 +161,328 @@ Each `GvSubfieldPageInfo` contains the following properties:
       
 - `validFor`: Timestamp of the start of the query. This is relevant for the realtime update mechanism. The client, receiving this response, can assume, that the response is valid until this timestamp. In case there is a field change with a newer timestamp, the field page needs a reload.
 
+#### Example (simple)
 
+Request one field page without specified targets:
+
+```json
+[
+  {
+    "pkProject": 924033,
+    "page": {
+      "source": { "fkInfo": 869583 },
+      "property": {
+        "fkProperty": 1436
+      },
+      "isOutgoing": false,
+      "limit": 1,
+      "offset": 0,
+      "scope": { "inProject": 924033 }
+    },
+    "targets": {}
+  }
+]
+```
+
+Response
+
+```json
+{
+  "subfieldPages": [
+    {
+      "validFor": "2024-07-10T08:06:35.519Z",
+      "paginatedStatements": [
+        {
+          "projRel": {
+            "fk_entity": 869596,
+            "pk_entity": 942247,
+            "fk_creator": 235,
+            "fk_project": 924033,
+            "is_in_project": true,
+            "fk_last_modifier": 235,
+            "is_standard_in_project": false
+          },
+          "isOutgoing": false,
+          "target": {
+            "entity": {
+              "resource": {
+                "fk_class": 633,
+                "pk_entity": 869595,
+                "community_visibility": {
+                  "dataApi": false,
+                  "toolbox": true,
+                  "website": false
+                }
+              },
+              "entityPreview": {
+                "fk_class": 633,
+                "pk_entity": 869595,
+                "fk_project": 0,
+                "class_label": "Relationship",
+                "entity_type": "teEn",
+                "entity_label": "Abel Heusler-Geigy, Anna Elisabeth Heusler-Geigy",
+                "tmsp_last_modification": "2024-07-09T09:10:17.308607+00:00"
+              }
+            }
+          },
+          "targetClass": 633,
+          "targetLabel": "Abel Heusler-Geigy, Anna Elisabeth Heusler-Geigy",
+          "statement": {
+            "pk_entity": 869596,
+            "fk_property": 1436,
+            "fk_object_data": 0,
+            "fk_object_info": 869583,
+            "fk_subject_data": 0,
+            "fk_subject_info": 869595,
+            "is_in_project_count": 1,
+            "fk_object_tables_row": 0,
+            "fk_object_tables_cell": 0,
+            "fk_subject_tables_row": 0,
+            "fk_subject_tables_cell": 0,
+            "fk_property_of_property": 0,
+            "is_standard_in_project_count": 0
+          }
+        }
+      ],
+      "count": 1,
+      "req": {
+        "pkProject": 924033,
+        "page": {
+          "source": {
+            "fkInfo": 869583
+          },
+          "property": {
+            "fkProperty": 1436
+          },
+          "isOutgoing": false,
+          "limit": 1,
+          "offset": 0,
+          "scope": {
+            "inProject": 924033
+          }
+        },
+        "targets": {}
+      }
+    }
+  ]
+}
+```
+
+#### Example (nested)
+
+Request
+
+```json
+[
+  {
+    "pkProject": 924033,
+    "page": {
+      "source": { "fkInfo": 869583 },
+      "property": {
+        "fkProperty": 1436
+      },
+      "isOutgoing": false,
+      "limit": 1,
+      "offset": 0,
+      "scope": { "inProject": 924033 }
+    },
+    "targets": {
+      "633": {
+        "nestedResource": [
+            {
+                "targets": {},
+                "page": {
+                    "property": {
+                        "fkProperty": 1436
+                    },
+                    "isOutgoing": true,
+                    "limit": 1,
+                    "offset": 0,
+                    "isCircular": true
+                }
+            }
+          ]
+        }
+    }
+  }
+]
+```
+
+Response
+
+```json
+{
+  "subfieldPages": [
+    {
+      "validFor": "2024-07-10T09:26:21.000Z",
+      "paginatedStatements": [
+        {
+          "projRel": {
+            "fk_entity": 869596,
+            "pk_entity": 942247,
+            "fk_creator": 235,
+            "fk_project": 924033,
+            "is_in_project": true,
+            "fk_last_modifier": 235,
+            "is_standard_in_project": false
+          },
+          "isOutgoing": false,
+          "target": {
+            "entity": {
+              "resource": {
+                "fk_class": 633,
+                "pk_entity": 869595,
+                "community_visibility": {
+                  "dataApi": false,
+                  "toolbox": true,
+                  "website": false
+                }
+              },
+              "entityPreview": {
+                "fk_class": 633,
+                "pk_entity": 869595,
+                "fk_project": 0,
+                "class_label": "Relationship",
+                "entity_type": "teEn",
+                "entity_label": "Abel Heusler-Geigy, Anna Elisabeth Heusler-Geigy",
+                "tmsp_last_modification": "2024-07-09T09:10:17.308607+00:00"
+              }
+            }
+          },
+          "targetClass": 633,
+          "targetLabel": "Abel Heusler-Geigy, Anna Elisabeth Heusler-Geigy",
+          "statement": {
+            "pk_entity": 869596,
+            "fk_property": 1436,
+            "fk_object_data": 0,
+            "fk_object_info": 869583,
+            "fk_subject_data": 0,
+            "fk_subject_info": 869595,
+            "is_in_project_count": 1,
+            "fk_object_tables_row": 0,
+            "fk_object_tables_cell": 0,
+            "fk_subject_tables_row": 0,
+            "fk_subject_tables_cell": 0,
+            "fk_property_of_property": 0,
+            "is_standard_in_project_count": 0
+          }
+        }
+      ],
+      "count": 1,
+      "req": {
+        "pkProject": 924033,
+        "page": {
+          "source": {
+            "fkInfo": 869583
+          },
+          "property": {
+            "fkProperty": 1436
+          },
+          "isOutgoing": false,
+          "limit": 1,
+          "offset": 0,
+          "scope": {
+            "inProject": 924033
+          }
+        },
+        "targets": {
+          "633": {
+            "nestedResource": [
+              {
+                "targets": {},
+                "page": {
+                  "property": {
+                    "fkProperty": 1436
+                  },
+                  "isOutgoing": true,
+                  "limit": 1,
+                  "offset": 0,
+                  "isCircular": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "validFor": "2024-07-10T09:26:21.084Z",
+      "paginatedStatements": [
+        {
+          "projRel": {
+            "fk_entity": 869604,
+            "pk_entity": 942254,
+            "fk_creator": 235,
+            "fk_project": 924033,
+            "is_in_project": true,
+            "fk_last_modifier": 235,
+            "is_standard_in_project": false
+          },
+          "isOutgoing": true,
+          "target": {
+            "entity": {
+              "resource": {
+                "fk_class": 21,
+                "pk_entity": 869598,
+                "community_visibility": {
+                  "dataApi": true,
+                  "toolbox": true,
+                  "website": false
+                }
+              },
+              "entityPreview": {
+                "fk_class": 21,
+                "pk_entity": 869598,
+                "fk_project": 0,
+                "class_label": "Person",
+                "entity_type": "peIt",
+                "entity_label": "Anna Elisabeth Heusler-Geigy",
+                "tmsp_last_modification": "2024-07-09T09:10:17.308607+00:00"
+              }
+            }
+          },
+          "targetClass": 21,
+          "targetLabel": "Anna Elisabeth Heusler-Geigy",
+          "statement": {
+            "pk_entity": 869604,
+            "fk_property": 1436,
+            "fk_object_data": 0,
+            "fk_object_info": 869598,
+            "fk_subject_data": 0,
+            "fk_subject_info": 869595,
+            "is_in_project_count": 1,
+            "fk_object_tables_row": 0,
+            "fk_object_tables_cell": 0,
+            "fk_subject_tables_row": 0,
+            "fk_subject_tables_cell": 0,
+            "fk_property_of_property": 0,
+            "is_standard_in_project_count": 0
+          }
+        }
+      ],
+      "count": 2,
+      "req": {
+        "page": {
+          "property": {
+            "fkProperty": 1436
+          },
+          "isOutgoing": true,
+          "limit": 1,
+          "offset": 0,
+          "isCircular": true,
+          "scope": {
+            "inProject": 924033
+          },
+          "source": {
+            "fkInfo": 869595
+          }
+        },
+        "targets": {},
+        "pkProject": 924033
+      }
+    }
+  ]
+}
+```
+
+The response contains two field pages: One for each requested field.
