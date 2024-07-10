@@ -108,5 +108,57 @@ Only if "nestedResource" is set, the serve queries the nested fields of that res
 -> Why are these GvFieldTargetViewTypes passed from client to server and back? 
 -> here we may generate a lot of overhead ?
 
+### Response
+
+<img width="786" alt="Bildschirm­foto 2024-07-10 um 10 08 30" src="https://github.com/geovistory/toolbox/assets/10991869/8cd7c30f-1e25-4967-9933-edfd268e4fd3">
+
+
+The response contains one member `subfieldPages` containing an array of `GvSubfieldPageInfo`.
+
+> Due to a limitation in Loopback, it was not possible to return an array. So this wrapper `{subfieldPages: [] }` is a workaround to ship the array of field pages to the client.
+
+Each `GvSubfieldPageInfo` contains the following properties:
+
+- `req`: the original request that caused this response 
+  [JS: we have to analyse client first to understand why needed. Maybe we can optimize this! and not return the request back to client.]
+  
+- `count`: the total number of statements the field without the limit/offset. This is useful to make a paginator.
+  
+- `paginatedStatements`: array of `StatementWithTarget` containing the data to display one statement and its target. It is an object containing elements in the form of the database schema: InfStatement, ProInfoProjRel and the target model, so that these elements can be put in to the redux store.  
+  [JS: this may be considered an overhead: we join the data in postgres, then decompose it in postgres into the individual pieces (records of tables) and send it to the client. The client then re-joins them using RxJS queries. This is additional logic, mainly on the client. With the new pgwar we could simplify a lot: We could replace `StatementWithTarget` with a ORM-model for `pgwar.v_statements_combined`, `WarStatement`, and use this model even in the redux store in the client. ]
+  
+  - `statement`: the `InfStatement` with subject, property, object
+    
+  - `projRel`: the relationship between the `statement` and the project.
+    
+  - `isOutgoing`: the direction of the `StatementWithTarget`. If true, the target is the object, else the subject.
+    
+  - `ordNum`: the position of the statement within the page, when ordered according to the users preference of ordering. (Users can drag and drop statements in the field in UI to change the `ordNum` )
+    
+  - `targetLabel`: The label of the target. In case of a literal target (appellation, place, dimension, time primitve, language, langugage string or cell) the label is deduced from the literal, in case of an entity, it is the entity label of the entity preview, as it is created by the warehouse.
+    
+  - `targetClass`: the id of the target class
+    
+  - `target`: the target of the statement (a `StatementTarget`) can be...
+    
+    - ... a literal
+      {"appellation": InfAppellation};
+      
+      {"dimension": StatementTargetDimension};
+      
+      {"langString": StatementTargetLangString};
+      
+      {"language": InfLanguage};
+      
+      {"timePrimitive": StatementTargeTimePrimitive};
+      
+      {"place": InfPlace};
+      
+      {"cell": TabCell};
+      
+    - ... an entity
+      {"entity": StatementTargetEntity};
+      
+- `validFor`: Timestamp of the start of the query. This is relevant for the realtime update mechanism. The client, receiving this response, can assume, that the response is valid until this timestamp. In case there is a field change with a newer timestamp, the field page needs a reload.
 
 
