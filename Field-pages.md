@@ -43,6 +43,19 @@ On entity card of a ship voyage, the "has arrival place" field page just display
 To sum up: An entire entiy card is composed by many field pages that are potentially nested.
 
 
+### UI Components
+
+The field pages are displayed by a number of components starting with `view-field-*`. The component that requests the loading of the field page is `view-field-body.component`. Each field you see in the screenshot above, contains such a component.   
+
+### UI Services
+
+Since we can access the same field in multiple places, there is a shared service `PaginationService` that deals with field load requests.
+The service does three things:
+- It maintains a cache of field load requests and blocks duplicated request from propagating to the Rest API 
+- It talks to the state facade to make the API calls and store the result in the redux store 
+- It listens to field change events and compares the change timestamps to the cached `validFor` of the loaded field pages, in order to determine field page reloads.
+
+
 ## Rest API
 
 The API to load field pages is accessible at `/subfield-page/load-subfield-page`.
