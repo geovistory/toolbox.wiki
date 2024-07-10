@@ -88,4 +88,25 @@ The request object has three main members.
   - `noConstraint` take all statements
     
 
-`req.targets` is an object where the key references the class id of the target entity. Since the ontology allows one property to have different range/domain classes, using sub-classes, the classes of the target entities of the different statements may differ, even within one field. For each target class, you can define, what the backend should query for it.
+`req.targets` is an object where the key references the class id of the target entity and the value is of type `GvFieldTargetViewType`. Since the ontology allows one property to have different range/domain classes, using sub-classes, the classes of the target entities of the different statements may differ, even within one field. For each target class, you can define the target.
+
+- `req.targets[class_id]`
+  - `{"appellation": "true"}` the target view type is `information.appellation`
+  - `{"language": "true"}` the target view type is `information.language`
+  - `{"place": "true"}` the target view type is `information.place`
+  - `{"timePrimitive": "true"}` the target view type is `information.timePrimitive`
+  - `{"langString": "true"}` the target view type is `information.langString`
+  - `{"dimension": "true"}` the target view type is `information.dimension`
+  - `{"cell": "true"}` the target view type is `tables.cell`
+  - `{"entityPreview": "true"}` the target view type is `pgwar.entityPreview`
+  - `{"nestedResource": [...]}` the target view type is an entity, for which individual pages are requested, see below
+  - `{"subReqsRecursiveTargets": "true"}` this target view type is never used!
+
+[JS 24/07/10]
+Currently, the server joins the correct target data independent from the request.
+Only if "nestedResource" is set, the serve queries the nested fields of that resource. All other GvFieldTargetViewTypes are ignored on the server. But the server returns the request in its response. 
+-> Why are these GvFieldTargetViewTypes passed from client to server and back? 
+-> here we may generate a lot of overhead ?
+
+
+
